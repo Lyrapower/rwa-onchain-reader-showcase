@@ -1,5 +1,7 @@
 # Card format
 
+This redacted example illustrates the output shape. Raw values and the issuer link are placeholders. It cannot substantiate supply or be ingested as evidence. A reproducible card needs both raw readings, the scaling decimals and the actual issuer URL.
+
 ```json
 {
   "token": "USYC",

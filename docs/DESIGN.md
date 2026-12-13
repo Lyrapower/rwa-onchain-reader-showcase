@@ -52,7 +52,7 @@ registry entry
 
 ## Totals
 
-Cross-chain total = sum of cards graded `witnesses_agree` or higher. A third-party aggregator figure is displayed next to it for reference and never added in.
+For each token, count each chain once. Include a card only when both independent witnesses agree on the raw supply at the same block. A grade alone cannot satisfy that check. A `sovereign_unwitnessed` card is excluded until corroborated. A third-party aggregator figure is displayed next to it for reference and never added in.
 
 ## Not covered (stated on every card)
 
