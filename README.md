@@ -2,9 +2,11 @@
 
 **Could another developer reproduce this supply figure at the same block?**
 
-[![Historical USYC supply check at Ethereum block 25843230](docs/walkthrough.gif)](#real-output-first-run)
+[![Historical USYC supply check at Ethereum block 25843230](docs/walkthrough.gif)](#historical-output-first-run)
 
-[Inspect the historical record](#real-output-first-run) · [Read the card format](docs/CARD_FORMAT.md) · [Check the agreement rules](docs/DESIGN.md)
+[Replay with your own RPCs](docs/PUBLIC_REPLAY.md) · [Inspect the historical record](#historical-output-first-run) · [Issuer contract registry](https://developers.circle.com/tokenized/usyc/smart-contracts)
+
+**Evidence status:** the public documentation now includes a read-only replay recipe. The original raw witness receipts are not public, and an independent live historical replay has not succeeded.
 
 This case study documents how two RPC providers are compared at one Ethereum block. The reader is private. The sample below is a historical observation.
 
@@ -32,7 +34,7 @@ Dashboards report RWA totals, but a number with no block height, no source and n
 6. **Honest totals.** Cross-chain totals sum only cards where both witnesses agree. A third-party aggregator is shown alongside for reference and is never mixed into the total.
 7. **Stated blind spots.** Chains the reader cannot read yet (Solana, Sui, Canton) are listed on the card as unread rather than left out.
 
-## Real output: first run
+## Historical output: first run
 
 | Field | Value |
 |---|---|
@@ -41,9 +43,9 @@ Dashboards report RWA totals, but a number with no block height, no source and n
 | Block | 25843230 |
 | Witnesses | Alchemy, QuickNode: **agree** |
 | totalSupply | 54,848,168 USYC |
-| Grade | `witnesses_agree` |
+| Reported grade | `witnesses_agree` (historical; not independently revalidated) |
 
-Registry also holds the USYC NAV oracle (Ethereum `0x74f2199AEb743f68f05943e5715A33EaF2b61f53`) and USYC on BSC (`0x8D0fA28f221eB5735BC71d3a0Da67EE5bC821311`). The source for all three addresses is the issuer's official developer documentation.
+Registry also holds the USYC NAV oracle (Ethereum `0x74f2199AEb743f68f05943e5715A33EaF2b61f53`) and USYC on BSC (`0x8D0fA28f221eB5735BC71d3a0Da67EE5bC821311`). All three addresses match [Circle's public contract registry](https://developers.circle.com/tokenized/usyc/smart-contracts) as checked December 24, 2026. The original block-specific raw receipts and scaling decimals are not published; the current registry verifies identity, not historical supply.
 
 ## Docs
 
@@ -56,7 +58,7 @@ Local private key, signature, traceable record. Anyone doing compliance needs th
 
 ## See it
 
-Results before theory. Time-to-demo is 90 seconds: if it runs, you can see it. Open an issue to ask for a live walkthrough.
+Review the historical card and use [the public replay recipe](docs/PUBLIC_REPLAY.md) with your own archive-capable RPC endpoints. No wallet or credentials are sent to this repository. The recipe has 11 local simulated response checks; live historical requests from our test environment timed out. The private reader is not included.
 
 ## Not in this repo
 
