@@ -1,8 +1,12 @@
-![banner](assets/banner.png)
+# RWA On-Chain Reader
 
-# RWA On-Chain Reader — Showcase
+**Could another developer reproduce this supply figure at the same block?**
 
-A verifier for tokenized real-world assets (tokenized treasuries, money-market funds). It reads supply and NAV directly from the chain and publishes a figure only when independent sources agree on it. This repository is a **showcase**: design, rules and real output. The reader source is private.
+[![Historical USYC supply check at Ethereum block 25843230](docs/walkthrough.gif)](#real-output-first-run)
+
+[Inspect the historical record](#real-output-first-run) · [Read the card format](docs/CARD_FORMAT.md) · [Check the agreement rules](docs/DESIGN.md)
+
+This case study documents how two RPC providers are compared at one Ethereum block. The reader is private. The sample below is a historical observation.
 
 ## The problem
 
